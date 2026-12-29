@@ -21,13 +21,7 @@
             <h1 class="page-title">03 / 生活與節奏</h1>
         </header>
 
-        <div class="filter-bar" id="filter-bar">
-            <button class="tag-btn active" data-filter="all" aria-pressed="true">#全部</button>
-            <button class="tag-btn" data-filter="生活" aria-pressed="false">#生活</button>
-            <button class="tag-btn" data-filter="突發奇想" aria-pressed="false">#突發奇想</button>
-            <button class="tag-btn" data-filter="興趣" aria-pressed="false">#興趣</button>
-            <button class="tag-btn" data-filter="有感而發" aria-pressed="false">#有感而發</button>
-        </div>
+        <div class="filter-bar" id="filter-bar"></div>
 
         <div id="timeline-container" class="timeline-list">
             <p class="load-note">正在載入生活紀錄...</p>
@@ -40,11 +34,9 @@
         </nav>
     </main>
 
+    <script src="assets/js/site.js"></script>
     <script>
-        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-        fetch('micro_logs.json?v=' + new Date().getTime())
-            .then(res => res.json())
+        loadJson('micro_logs.json')
             .then(data => {
                 document.getElementById('timeline-container').innerHTML = data.map(item => `
                     <article class="timeline-item" data-category="${esc(item.category)}">
@@ -52,32 +44,36 @@
                         <div>
                             <h2 class="timeline-title">${esc(item.title)}</h2>
                             <p class="timeline-desc">${esc(item.desc)}</p>
+                            ${imagesHtml(item.links)}
+                            ${linksHtml(item.links, 'row-links')}
                         </div>
                     </article>
                 `).join('');
-                initFilter();
+                initFilter(data);
             })
             .catch(() => {
                 document.getElementById('timeline-container').innerHTML =
                     '<p class="load-note">內容暫時讀不到，請重新整理頁面。</p>';
             });
 
-        function initFilter() {
-            const buttons = [...document.querySelectorAll('.tag-btn')];
+        // 分類按鈕照文章自動產生，用了新的分類就會多一顆
+        function initFilter(data) {
+            const bar = document.getElementById('filter-bar');
             const items = [...document.querySelectorAll('.timeline-item')];
-            const matches = (item, filter) => filter === 'all' || item.dataset.category === filter;
 
-            buttons.forEach(btn => {
-                // 還沒有文章的分類先不顯示，之後發布了會自動出現
-                btn.hidden = !items.some(item => matches(item, btn.dataset.filter));
-
+            ['全部', ...new Set(data.map(item => item.category))].forEach((name, n) => {
+                const btn = document.createElement('button');
+                btn.className = 'tag-btn' + (n ? '' : ' active');
+                btn.textContent = '#' + name;
+                btn.setAttribute('aria-pressed', !n);
                 btn.addEventListener('click', () => {
-                    buttons.forEach(b => {
+                    [...bar.children].forEach(b => {
                         b.classList.toggle('active', b === btn);
                         b.setAttribute('aria-pressed', b === btn);
                     });
-                    items.forEach(item => { item.hidden = !matches(item, btn.dataset.filter); });
+                    items.forEach(item => { item.hidden = n > 0 && item.dataset.category !== name; });
                 });
+                bar.append(btn);
             });
         }
     </script>

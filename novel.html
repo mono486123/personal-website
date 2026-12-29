@@ -32,14 +32,12 @@
         </nav>
     </main>
 
+    <script src="assets/js/site.js"></script>
     <script>
-        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
         // 風格、角色、網址沒填就不顯示
         const meta = (label, value) => value ? `<div><strong>${label}：</strong>${esc(value)}</div>` : '';
 
-        fetch('novels.json?v=' + new Date().getTime())
-            .then(res => res.json())
+        loadJson('novels.json')
             .then(data => {
                 document.getElementById('novel-container').innerHTML = data.map(item => `
                     <article class="novel-card">
@@ -51,6 +49,8 @@
                         </div>
                         ${item.style || item.characters ? `<div class="novel-meta">${meta('風格調性', item.style)}${meta('登場角色', item.characters)}</div>` : ''}
                         ${item.url ? `<a href="${esc(item.url)}" target="_blank" rel="noopener" class="btn-primary">${esc(item.btn_text || '前往連載頁面 ➔')}</a>` : ''}
+                        ${imagesHtml(item.links)}
+                        ${linksHtml(item.links, 'card-links', 'link-btn')}
                     </article>
                 `).join('');
             })

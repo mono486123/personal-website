@@ -9,3 +9,4 @@ __pycache__/
 
 # 排除舊的命令列測試檔（選填）
 post_system.py
+test_linkedin_clip.pyw

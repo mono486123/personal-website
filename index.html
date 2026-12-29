@@ -92,11 +92,9 @@
         </footer>
     </main>
 
+    <script src="assets/js/site.js"></script>
     <script>
-        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-        fetch('systems.json?v=' + new Date().getTime())
-            .then(res => res.json())
+        loadJson('systems.json')
             .then(data => {
                 // 沒有寫 group 的項目 (例如用發布工具新增的) 視為主要作品
                 const items = data.filter(i => (i.group || 'main') === 'main').slice(0, 3);

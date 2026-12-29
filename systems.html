@@ -33,19 +33,15 @@
         </nav>
     </main>
 
+    <script src="assets/js/site.js"></script>
     <script>
     // 分組順序與說明。systems.json 每一項用 "group" 指定要放哪一組，
-    // 沒有寫 group 的項目 (例如用發布工具新增的) 會放進「主要作品」。
+    // 沒有寫 group 的項目會放進「主要作品」。
     const GROUPS = [
         { key: 'main', title: '主要作品', note: '從問題、做法到目前做到哪裡，寫得最完整的幾件。' },
         { key: 'research', title: '課程與研究', note: '大學時期的專題與研究計畫。' },
         { key: 'learning', title: '學習歷程', note: '過程中的練習與小工具。' }
     ];
-
-    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-    const linkList = (links, cls) => (links || []).map(l =>
-        `<a href="${esc(l.url)}" target="_blank" rel="noopener"${cls ? ` class="${cls}"` : ''}>${esc(l.name)}${cls ? ' ➔' : ''}</a>`).join('');
 
     const cardHtml = item => `
         <article class="card" id="work-${esc(item.id)}">
@@ -58,19 +54,19 @@
             ${item.points && item.points.length ? `<ul class="card-points">${item.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
             ${item.status ? `<p class="card-status"><strong>目前狀態</strong>　${esc(item.status)}</p>` : ''}
             <div class="card-tags">${(item.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
-            ${item.links && item.links.length ? `<div class="card-links">${linkList(item.links, 'link-btn')}</div>` : ''}
+            ${imagesHtml(item.links)}
+            ${linksHtml(item.links, 'card-links', 'link-btn')}
         </article>`;
 
     const rowHtml = item => `
         <article class="row" id="work-${esc(item.id)}">
             <h3 class="row-title">${esc(item.title)}<span>${esc(item.period || item.badge)}</span></h3>
             <p class="row-desc">${esc(item.description)}</p>
-            <div class="row-links">${linkList(item.links)}</div>
+            ${imagesHtml(item.links)}
+            ${linksHtml(item.links, 'row-links')}
         </article>`;
 
-    // 在檔名後面加上 ?v=時間戳記，強制瀏覽器永遠讀取最新 JSON
-    fetch('systems.json?v=' + new Date().getTime())
-        .then(res => res.json())
+    loadJson('systems.json')
         .then(data => {
             const known = GROUPS.map(g => g.key);
             const groupOf = item => known.includes(item.group) ? item.group : 'main';
