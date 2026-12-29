@@ -1,4 +1,6 @@
+/* 全站共用樣式：index、systems、novel、micro-logs 四個網頁都讀這一份 */
 :root {
+    color-scheme: dark;
     --bg-dark: #121214;
     --bg-card: #1a1a1e;
     --border-color: #2c2c32;
@@ -8,18 +10,18 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
 
 body {
     background-color: var(--bg-dark);
     color: var(--text-main);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
     line-height: 1.6;
     padding: 40px 20px;
 }
 
 .container { max-width: 800px; margin: 0 auto; }
 
-/* 視覺門面 Hero 區域 */
 /* 視覺門面 Hero 區域 */
 .hero-section { 
     margin-bottom: 40px; 
@@ -128,15 +130,217 @@ body {
 .portal-num { color: var(--accent-beige); font-weight: bold; font-size: 0.85rem; }
 .portal-title { font-size: 1.25rem; margin-top: 8px; font-weight: 600; }
 
+/* 首頁：關於我、主要作品、頁尾 */
+.home-section { margin-bottom: 40px; }
+
+.about-text p { margin-bottom: 10px; }
+
+.timeline { margin-top: 20px; border-top: 1px solid var(--border-color); }
+.timeline div {
+    display: flex;
+    gap: 20px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.92rem;
+}
+.timeline dt { color: var(--accent-beige); min-width: 120px; flex-shrink: 0; }
+
+.featured-list { border-top: 1px solid var(--border-color); }
+.featured-item {
+    display: flex;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-main);
+    text-decoration: none;
+}
+.featured-period { color: var(--accent-beige); font-size: 0.85rem; min-width: 120px; flex-shrink: 0; padding-top: 3px; }
+.featured-body strong { display: block; font-weight: 600; font-size: 1.05rem; transition: color 0.2s; }
+.featured-body span { color: var(--text-muted); font-size: 0.92rem; }
+.featured-item:hover strong { color: var(--accent-beige); }
+
+.site-footer {
+    display: flex;
+    gap: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+.site-footer a { color: var(--accent-beige); }
+
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-beige); outline-offset: 3px; }
+
+/* ===== 分區頁共用：頁首、頁尾導覽、載入提示 ===== */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+.back-link { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+.back-link:hover { color: var(--accent-beige); }
+.page-title { font-size: 1.5rem; font-weight: 700; }
+
+.page-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.9rem;
+}
+.page-nav a { color: var(--accent-beige); }
+
+.load-note { color: var(--text-muted); }
+
+/* ===== 01 技術實作 ===== */
+.group { margin-bottom: 48px; }
+.group-title { font-size: 1.15rem; font-weight: 700; color: var(--accent-beige); }
+.group-note { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px; }
+
+.horizontal-list { display: flex; flex-direction: column; gap: 20px; }
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 24px;
+    scroll-margin-top: 24px;
+}
+.card-top { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.card-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--accent-beige);
+    background: rgba(216, 200, 184, 0.12);
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+}
+.card-period { font-size: 0.82rem; color: var(--text-muted); }
+.card-title { font-size: 1.2rem; font-weight: 600; margin-bottom: 8px; }
+.card-desc { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 16px; white-space: pre-line; }
+.card-points { margin: 0 0 16px 1.2em; font-size: 0.92rem; }
+.card-points li { margin-bottom: 4px; }
+.card-status { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px; }
+.card-status strong { color: var(--accent-beige); font-weight: 600; }
+
+.card-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.tag {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-color);
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+.card-links {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border-color);
+}
+.link-btn {
+    font-size: 0.82rem;
+    color: var(--accent-beige);
+    text-decoration: none;
+    background: rgba(216, 200, 184, 0.08);
+    border: 1px solid rgba(216, 200, 184, 0.2);
+    padding: 5px 12px;
+    border-radius: 6px;
+    transition: background-color 0.2s, color 0.2s;
+}
+.link-btn:hover { background: var(--accent-beige); color: var(--bg-dark); }
+
+/* 學習歷程：精簡列表 */
+.row { padding: 16px 0; border-top: 1px solid var(--border-color); scroll-margin-top: 24px; }
+.row:last-child { border-bottom: 1px solid var(--border-color); }
+.row-title { font-size: 1rem; font-weight: 600; }
+.row-title span { font-size: 0.82rem; font-weight: 400; color: var(--text-muted); margin-left: 8px; }
+.row-desc { font-size: 0.9rem; color: var(--text-muted); white-space: pre-line; }
+.row-links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 4px; font-size: 0.85rem; }
+.row-links a { color: var(--accent-beige); }
+
+/* ===== 02 末日小說 ===== */
+.novel-list { display: flex; flex-direction: column; gap: 24px; }
+.novel-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; padding: 32px; }
+.novel-card .card-badge { color: var(--bg-dark); background: var(--accent-beige); }
+.novel-title { font-size: 1.5rem; font-weight: 700; line-height: 1.35; margin-bottom: 16px; }
+.novel-intro p { margin-bottom: 12px; opacity: 0.9; white-space: pre-line; }
+.novel-meta {
+    background: rgba(0, 0, 0, 0.25);
+    border-left: 3px solid var(--accent-beige);
+    padding: 12px 16px;
+    margin-top: 24px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+.novel-meta div + div { margin-top: 4px; }
+.btn-primary {
+    display: inline-block;
+    margin-top: 24px;
+    background: var(--accent-beige);
+    color: var(--bg-dark);
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+.btn-primary:hover { opacity: 0.9; }
+
+/* ===== 03 生活與節奏 ===== */
+.filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+.tag-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    padding: 8px 16px;
+    font: inherit;
+    font-size: 0.85rem;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+}
+.tag-btn:hover { border-color: var(--accent-beige); color: var(--text-main); }
+.tag-btn.active { background: var(--accent-beige); color: var(--bg-dark); border-color: var(--accent-beige); }
+
+.timeline-list { display: flex; flex-direction: column; gap: 16px; }
+.timeline-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    gap: 20px;
+}
+.timeline-date { font-size: 0.85rem; font-weight: 700; color: var(--accent-beige); min-width: 70px; flex-shrink: 0; }
+.timeline-date span { display: block; font-weight: 400; color: var(--text-muted); }
+.timeline-title { font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; }
+.timeline-desc { font-size: 0.9rem; color: var(--text-muted); white-space: pre-line; }
+
 /* 手機版排版自動縮放 */
 @media (max-width: 600px) {
     .banner-box { height: 130px; }
     .profile-header {
         flex-direction: column;
         align-items: flex-start;
-        gap: 12px;
-        margin-top: -35px;
+        gap: 0;
     }
     .avatar-box { width: 75px; height: 75px; }
     .title { font-size: 1.5rem; }
+    .timeline div, .featured-item { flex-direction: column; gap: 2px; }
+    .card, .novel-card { padding: 20px; }
+    .timeline-item { flex-direction: column; gap: 8px; }
+    .timeline-date { display: flex; gap: 12px; }
 }

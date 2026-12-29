@@ -1,46 +1,123 @@
 [
   {
-    "id": 3,
+    "id": 8,
+    "group": "main",
     "badge": "C++17 / OpenCV",
-    "title": "DMS 駕駛監控系統 (Driver Monitoring System)",
-    "description": "基於 C++17 與 OpenCV、MediaPipe Face Landmarker 打造的高效率駕駛狀態偵測管線。即時計算眼睛長寬比 (EAR) 進行疲勞觸發判斷，並整合原生 Windows 11 Toast 通知機制。",
-    "tags": [
-      "C++",
-      "OpenCVMediaPipe",
-      "MediaPipe",
-      "EAR疲勞偵測"
+    "period": "2026/09",
+    "title": "駕駛眼睛狀態偵測 (DMS)",
+    "summary": "用鏡頭即時判斷駕駛的眼睛是開還是閉。",
+    "description": "從鏡頭畫面找到駕駛的臉，裁下眼睛區域，再用一個小模型即時判斷眼睛是開還是閉，作為疲勞偵測的第一步。",
+    "points": [
+      "用 YuNet 找出臉和眼睛的位置，裁下 64×64 的眼部影像做分類",
+      "模型用 PyTorch 訓練，轉成 ONNX 後在 C++ 裡執行",
+      "做了量化版本，模型檔從 2,195 KB 縮到 560 KB，並寫了比較各版本速度的測試程式"
     ],
+    "status": "逐張判斷眼睛開閉，還沒有「連續閉眼幾秒就警報」的功能，速度實測數字也還沒整理上來。",
+    "tags": ["C++17", "OpenCV", "YuNet", "ONNX Runtime", "PyTorch", "模型量化"],
     "links": [
-      {
-        "name": "💻 GitHub 專案庫",
-        "url": "https://github.com/mono486123/DMS-Realtime-Cpp"
-      },
-      {
-        "name": "📹 實作展示 / 貼文",
-        "url": "https://lnkd.in/p/gSgSyMx9"
-      }
+      { "name": "GitHub 專案庫", "url": "https://github.com/mono486123/DMS-Realtime-Cpp" },
+      { "name": "實作展示 / 貼文", "url": "https://lnkd.in/p/gSgSyMx9" }
+    ]
+  },
+  {
+    "id": 7,
+    "group": "main",
+    "badge": "Flutter / Edge AI",
+    "period": "2025/12 – 2026/01",
+    "title": "雜貨店拍照結帳與庫存系統",
+    "summary": "手機拍一張飲料照片，自動列出品項、算錢、扣庫存。",
+    "description": "社區雜貨店的長輩結帳時要心算、手動輸入。這套系統讓手機拍一張照片就能認出飲料、列出清單與金額，結帳時同時扣掉庫存。",
+    "points": [
+      "訓練 YOLOv11 辨識 31 類冰箱飲料，並放進手機 App 執行",
+      "結帳時把「銷售紀錄」和「扣庫存」綁成同一次寫入，不會只成功一半",
+      "加上米酒空瓶折抵和找零計算，另有網頁後台可以改價格"
+    ],
+    "status": "原型。拍照辨識目前只涵蓋這 31 類飲料。",
+    "tags": ["YOLOv11", "Flutter", "Firebase", "Streamlit", "Python"],
+    "links": [
+      { "name": "GitHub 專案庫", "url": "https://github.com/mono486123/Product_recognition" },
+      { "name": "實作展示 / 貼文", "url": "https://lnkd.in/p/guSbV5HS" }
+    ]
+  },
+  {
+    "id": 6,
+    "group": "main",
+    "badge": "Python / C++",
+    "period": "2026/05",
+    "title": "台東路口待轉區停留偵測",
+    "summary": "看路口的公開即時影像，待轉區被佔用超過 3 秒就通知。",
+    "description": "讀取台東路口的公開即時影像，偵測畫面上框出的待轉區有沒有車停著，被佔用超過 3 秒就送出通知。",
+    "points": [
+      "用 YOLO11n（ONNX）找車，再用 ByteTrack 追蹤，減少車子停著不動時跟丟",
+      "先調整畫面的亮暗對比，處理背光和模糊",
+      "只保留最新的畫面，避免延遲愈積愈多；通知透過 MQTT 送出"
+    ],
+    "status": "Python 版功能較完整，C++ 版還沒有追蹤。準確率還沒測。",
+    "tags": ["YOLO11n", "ONNX", "ByteTrack", "OpenCV", "MQTT"],
+    "links": [
+      { "name": "GitHub 專案庫", "url": "https://github.com/mono486123/Taitung_visionx2" }
+    ]
+  },
+  {
+    "id": 5,
+    "group": "research",
+    "badge": "研究計畫書",
+    "period": "2024/02",
+    "title": "用生成模型預測旗津海岸線變化",
+    "description": "大學三年級撰寫的大專學生研究計畫。規劃用 2003–2023 年的衛星影像，先取出每年海岸線的特徵與變化順序，再用生成對抗網路（GAN）模擬未來的樣子。這是計畫書，內容是研究設計，不是實驗結果。",
+    "tags": ["CNN", "LSTM", "GAN", "衛星影像"],
+    "links": [
+      { "name": "閱讀計畫書 (PDF)", "url": "assets/docs/coastal_identification.pdf" }
+    ]
+  },
+  {
+    "id": 4,
+    "group": "research",
+    "badge": "大學專題 / 組長",
+    "period": "2023/11",
+    "title": "蔬果即時辨識與問答系統",
+    "description": "五人專題，擔任組長。用 YOLOv7 辨識鏡頭前的蔬果，再把辨識結果交給 GPT-3.5 回答使用者的問題。報告裡已經把這個方向稱為視覺語言模型（VLM）。",
+    "tags": ["YOLOv7", "GPT-3.5", "Python"],
+    "links": [
+      { "name": "閱讀專題報告 (PDF)", "url": "assets/docs/computer_vision.pdf" }
     ]
   },
   {
     "id": 3,
-    "badge": "Python / Edge AI",
-    "title": "智慧零售 POS 自動結帳與庫存管理系統",
-    "description": "整合 YOLOv11 物件偵測模型與 Flutter 跨平台前端的智慧零售解法。以 SQLite 作為本地快取，即時同步數據至 Firebase，後台搭配 Streamlit 數據分析看板。",
-    "tags": [
-      "Python",
-      "YOLOv11",
-      "Flutter",
-      "Firebase"
-    ],
+    "group": "learning",
+    "badge": "網頁",
+    "period": "2026/04",
+    "title": "理工學院校園地圖",
+    "description": "用手機就能看的 A、B、C 棟樓層導覽。圖片還沒壓縮，第一次載入會比較慢。",
+    "tags": ["HTML", "CSS", "JavaScript"],
     "links": [
-      {
-        "name": "💻 GitHub 專案庫",
-        "url": "https://github.com/mono486123/Product_recognition"
-      },
-      {
-        "name": "📹 實作展示 / 貼文",
-        "url": "https://lnkd.in/p/guSbV5HS"
-      }
+      { "name": "打開地圖", "url": "https://mono486123.github.io/NTTU_CSE_MAP/" },
+      { "name": "GitHub", "url": "https://github.com/mono486123/NTTU_CSE_MAP" }
+    ]
+  },
+  {
+    "id": 2,
+    "group": "learning",
+    "badge": "前後端",
+    "period": "2025/11",
+    "title": "簡易書店",
+    "description": "前端和後端分開寫的練習：FastAPI 提供書籍清單，網頁有商品卡片和購物車。",
+    "tags": ["FastAPI", "JavaScript"],
+    "links": [
+      { "name": "後端", "url": "https://github.com/mono486123/simple_shop_backend" },
+      { "name": "前端", "url": "https://github.com/mono486123/simple_shop_frontend" }
+    ]
+  },
+  {
+    "id": 1,
+    "group": "learning",
+    "badge": "Python 小工具",
+    "period": "2023/11",
+    "title": "YOLO 訓練前的檔案整理",
+    "description": "把訓練前重複的工作寫成小程式：圖片翻轉、檔名調整、標註檔修改。",
+    "tags": ["Python", "YOLO"],
+    "links": [
+      { "name": "GitHub", "url": "https://github.com/mono486123/Automated-file-organization-steps-before-YOLO-training" }
     ]
   }
 ]

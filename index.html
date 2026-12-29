@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>施坤政 | KUN-ZHENG SHI - Digital Garden</title>
+    <meta name="description" content="施坤政的個人網站：影像辨識實作、末日長篇小說與生活紀錄。">
+    <meta property="og:title" content="施坤政 | KUN-ZHENG SHI">
+    <meta property="og:description" content="影像辨識實作、末日長篇小說與生活紀錄。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mono486123.github.io/personal-website/">
+    <meta property="og:image" content="https://mono486123.github.io/personal-website/assets/img/banner.jpg">
+    <link rel="icon" href="assets/img/avatar.jpg">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -12,19 +19,19 @@
         <!-- 頁首 Banner 與個人視覺區 -->
         <header class="hero-section">
             
-            <!-- 封面長條圖 (img_2.jpg) -->
+            <!-- 封面長條圖 (原圖 img_2.jpg，網頁用縮小版) -->
             <div class="banner-box">
-                <img src="img_2.jpg" alt="Cover Banner" class="banner-img">
+                <img src="assets/img/banner.jpg" alt="" class="banner-img">
             </div>
 
-            <!-- 個人頭像 (img_1.jpg) 與名字資訊 -->
+            <!-- 個人頭像 (原圖 img_1.jpg，網頁用縮小版) 與名字資訊 -->
             <div class="profile-header">
                 <div class="avatar-box">
-                    <img src="img_1.jpg" alt="施坤政" class="avatar-img">
+                    <img src="assets/img/avatar.jpg" alt="施坤政" class="avatar-img">
                 </div>
                 <div class="profile-text">
                     <h1 class="title">施坤政 <span>| KUN-ZHENG SHI</span></h1>
-                    <p class="tagline">Python & C++ 實作探索 | 末日長篇小說創作者 | 台11線公路車手</p>
+                    <p class="tagline">Python &amp; C++ 實作探索 | 末日長篇小說創作者 | 台11線公路車手</p>
                 </div>
             </div>
 
@@ -35,8 +42,28 @@
             </div>
         </header>
 
+        <!-- 關於我 -->
+        <section class="home-section">
+            <h2 class="section-title">關於我</h2>
+            <div class="about-text">
+                <p>我是臺東大學資訊工程碩士生，做影像辨識，目前專注在能看圖回答問題的視覺語言模型（VLM）。</p>
+                <p>我習慣從身邊的問題開始做：雜貨店結帳、路口的待轉區、開車的人有沒有閉眼。</p>
+            </div>
+            <dl class="timeline">
+                <div><dt>現在</dt><dd>臺東大學 資訊工程 碩士班</dd></div>
+                <div><dt>2025/02 – 06</dt><dd>富強鑫 資訊中心 實習</dd></div>
+                <div><dt>2021 – 2025</dt><dd>台南應用科技大學 資訊管理系</dd></div>
+            </dl>
+        </section>
+
+        <!-- 主要作品：自動讀取 systems.json 裡 group 是 main 的項目 -->
+        <section class="home-section" id="featured-section" hidden>
+            <h2 class="section-title">主要作品</h2>
+            <div class="featured-list" id="featured-list"></div>
+        </section>
+
         <!-- 三大入口分區 (純大字大標題) -->
-        <section>
+        <section class="home-section">
             <h2 class="section-title">展覽館分區</h2>
             <div class="portal-grid">
                 
@@ -57,7 +84,35 @@
 
             </div>
         </section>
+
+        <footer class="site-footer">
+            <span>找我</span>
+            <a href="https://github.com/mono486123" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/%E5%9D%A4%E6%94%BF-%E6%96%BD-8263b0232" target="_blank" rel="noopener">LinkedIn</a>
+        </footer>
     </main>
 
+    <script>
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+        fetch('systems.json?v=' + new Date().getTime())
+            .then(res => res.json())
+            .then(data => {
+                // 沒有寫 group 的項目 (例如用發布工具新增的) 視為主要作品
+                const items = data.filter(i => (i.group || 'main') === 'main').slice(0, 3);
+                if (!items.length) return;
+                document.getElementById('featured-list').innerHTML = items.map(i => `
+                    <a class="featured-item" href="systems.html#work-${esc(i.id)}">
+                        <span class="featured-period">${esc(i.period || i.badge)}</span>
+                        <span class="featured-body">
+                            <strong>${esc(i.title)}</strong>
+                            <span>${esc(i.summary || i.description)}</span>
+                        </span>
+                    </a>
+                `).join('');
+                document.getElementById('featured-section').hidden = false;
+            })
+            .catch(() => {}); // 讀不到就不顯示這一區，下方分區仍可使用
+    </script>
 </body>
 </html>

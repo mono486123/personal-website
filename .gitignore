@@ -1,0 +1,11 @@
+# 排除個人私密說明文件
+README_PRIVATE.md
+LOCAL_NOTES.md
+
+# 排除 Python 虛擬環境與快取
+venv/
+__pycache__/
+*.pyc
+
+# 排除舊的命令列測試檔（選填）
+post_system.py
